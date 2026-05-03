@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ciencia que Transforma la Acuicultura - Trucha Arcoíris 2024</title>
+    
+    <!-- CONEXIÓN DE FUENTES EXTERNAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO CIENTÍFICO --- */
+        :root {
+            --primary: #005F73;
+            --secondary: #0A9396;
+            --accent: #94D2BD;
+            --dark: #001219;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- ENCABEZADO --- */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* --- GRID SISTEMA --- */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        /* --- TARJETA HOLOGRÁFICA --- */
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(148, 210, 189, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+            transition: var(--transition);
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+        }
+
+        /* Brillo Holográfico */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(148, 210, 189, 0.1) 0%, transparent 70%);
+            transition: transform 0.6s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 15px rgba(148, 210, 189, 0.2);
+        }
+
+        .card:hover::before {
+            transform: translate(25%, 25%);
+        }
+
+        /* Revelación con Sombra Interior */
+        .card .revealer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to top, var(--primary) 0%, rgba(0, 95, 115, 0.8) 100%);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            padding: 25px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .card:hover .revealer {
+            height: 60%;
+            opacity: 1;
+            box-shadow: inset 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- ICONOS Y TEXTO --- */
+        .card-icon-container {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .card-icon-container img, .card-icon-container svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            fill: var(--accent);
+        }
+
+        .card:hover .card-icon-container {
+            transform: scale(0.8) translateY(-10px);
+            opacity: 0.4;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* --- ANIMACIONES DE GRÁFICOS SVG --- */
+        .svg-anim {
+            width: 100%;
+            max-width: 180px;
+            margin-top: 15px;
+        }
+
+        /* Gráfico de Barras e Histograma Animado */
+        .bar {
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transform-box: fill-box;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card:hover .bar { transform: scaleY(1); }
+        .card:hover .bar-1 { transition-delay: 0.1s; }
+        .card:hover .bar-2 { transition-delay: 0.2s; }
+        .card:hover .bar-3 { transition-delay: 0.3s; }
+        .card:hover .bar-4 { transition-delay: 0.4s; }
+        .card:hover .bar-5 { transition-delay: 0.5s; }
+
+        /* Gráfico de Línea Animado */
+        .line-path {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            transition: stroke-dashoffset 1.5s ease-in-out;
+        }
+        .card:hover .line-path { stroke-dashoffset: 0; }
+        
+        .line-point {
+            opacity: 0;
+            transform: scale(0);
+            transform-origin: center;
+            transform-box: fill-box;
+            transition: all 0.4s ease 0.8s;
+        }
+        .card:hover .line-point {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Gráfico Circular Animado */
+        .circle-progress {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+        }
+        .card:hover .circle-progress { stroke-dashoffset: 82.1; /* 100 - 17.9% */ }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .data-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>La Ciencia que Transforma la Acuicultura</h1>
+            <p>Visualización de datos e hitos de producción de la Trucha Arcoíris al cierre de 2024.</p>
+        </header>
+
+        <main class="data-grid">
+            
+            <!-- TARJETA 1: PRODUCCIÓN (Gráfico de Barras) -->
+            <article class="card">
+                <div class="card-icon-container">
+                    <svg viewBox="0 0 595.28 841.89">
+                        <path d="M258.53,369.79c14.77-7.73,32.35-11.6,52.74-11.6,16.17,0,31.64,2.46,46.41,7.38,14.77,4.92,26.72,11.84,35.86,20.74,15.23,14.77,22.85,26.37,22.85,34.81,0,7.97-7.15,19.46-21.45,34.45-20.39,20.39-47.7,30.59-81.92,30.59-15.71,0-30.59-2.64-44.65-7.91s-25.55-12.83-34.46-22.68c-7.03-7.5-12.07-11.25-15.12-11.25-2.35,0-4.92,1-7.73,2.99-2.81,1.99-7.97,6.15-15.47,12.48-6.33,5.62-13.01,10.43-20.04,14.42-7.03,3.99-12.07,5.98-15.12,5.98-8.21,0-15.06-5.98-20.57-17.93-5.51-11.95-8.26-25.78-8.26-41.49s2.81-28.59,8.44-39.38c5.62-9.84,13.24-14.77,22.85-14.77,10.78,0,22.97,6.21,36.56,18.63,10.08,9.84,17.11,14.77,21.1,14.77,2.81,0,5.15-1.87,7.03-5.63,2.34-3.04,6.56-7.03,12.66-11.95,6.09-4.92,12.19-9.14,18.28-12.66ZM190.68,396.16c-10.78-9.61-19.34-14.41-25.67-14.41-11.25,0-16.88,14.06-16.88,42.19,0,24.85,5.27,37.27,15.82,37.27,4.92,0,11.95-2.93,21.09-8.79,13.12-8.2,19.69-18.05,19.69-29.53,0-9.37-4.69-18.28-14.06-26.72ZM379.47,391.94c-21.1-14.77-42.31-22.15-63.64-22.15s-42.54,7.38-62.93,22.15c-14.54,10.32-21.8,20.63-21.8,30.94,0,11.49,8.55,22.39,25.67,32.7,17.34,10.78,36.56,16.17,57.66,16.17,24.84,0,45.47-7.03,61.88-21.09,15.94-13.36,23.91-24.14,23.91-32.35,0-7.73-6.92-16.52-20.74-26.37ZM356.62,407.41c1.87-3.28,4.8-4.92,8.79-4.92,1.64,0,3.4.35,5.28,1.05,2.34,1.41,3.52,3.29,3.52,5.63s-1.53,5.04-4.57,8.09c-3.29,3.28-6.45,4.92-9.49,4.92-1.88,0-3.4-.64-4.57-1.93-1.18-1.29-1.76-2.87-1.76-4.75,0-2.58.93-5.27,2.81-8.09Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Producción Global</h2>
+                <div class="card-value">950k <span style="font-size: 0.4em;">TM</span></div>
+                <p class="card-desc">Incremento histórico frente a las 770k TM registradas en el año 2011.</p>
+                
+                <div class="revealer">
+                    <p style="font-weight: 600; font-size: 0.8rem; margin-bottom: 10px;">HISTÓRICO DE CRECIMIENTO</p>
+                    <svg class="svg-anim" viewBox="0 0 100 60">
+                        <rect class="bar bar-1" x="15" y="30" width="15" height="30" fill="var(--accent)" opacity="0.4" />
+                        <rect class="bar bar-2" x="42.5" y="20" width="15" height="40" fill="var(--accent)" opacity="0.7" />
+                        <rect class="bar bar-3" x="70" y="5" width="15" height="55" fill="var(--white)" />
+                        <text x="22.5" y="58" font-size="6" text-anchor="middle" fill="white">2011</text>
+                        <text x="50" y="58" font-size="6" text-anchor="middle" fill="white">2018</text>
+                        <text x="77.5" y="58" font-size="6" text-anchor="middle" fill="white">2024</text>
+                    </svg>
+                    <p style="font-size: 0.75rem; margin-top: 10px;">+23% Eficiencia de Volumen</p>
+                </div>
+            </article>
+
+            <!-- TARJETA 2: DENSIDAD (Gráfico de Línea) -->
+            <article class="card">
+                <div class="card-icon-container">
+                    <svg viewBox="0 0 595.28 841.89">
+                        <path d="M280.89,271.08c7.96-4.92,16.17-7.38,24.61-7.38,10.08,0,17.69,3.29,22.85,9.84,2.58,2.81,5.04,13.18,7.38,31.11,2.34,17.93,3.98,38.03,4.92,60.3,3.04,56.73,6.33,94.93,9.84,114.61,1.17,7.73,1.76,14.18,1.76,19.34,0,30-16.64,45-49.92,45s-50.98-15.59-50.98-46.76c0-4.22.35-8.79,1.05-13.71,2.81-13.83,6.33-52.74,10.55-116.72,2.11-32.58,4.51-55.96,7.21-70.14,2.69-14.18,6.27-22.68,10.72-25.49ZM322.03,360.03c0-40.55-.88-64.16-2.64-70.84-1.76-6.68-7.68-10.02-17.75-10.02s-16.35,3.4-18.11,10.2c-1.76,6.8-2.64,30.36-2.64,70.67,0,53.68-3.75,88.02-11.25,103.01-4.69,9.14-7.03,18.17-7.03,27.07,0,12.19,3.87,22.38,11.6,30.59,7.74,8.2,16.75,12.3,27.07,12.3,13.59,0,25.08-7.27,34.45-21.8,6.56-10.55,9.84-17.81,9.84-21.8,0-4.22-3.29-12.18-9.84-23.91-5.16-8.9-8.73-20.97-10.72-36.21-1.99-15.23-2.99-38.32-2.99-69.26ZM280.19,472.19c7.03-8.44,14.29-12.66,21.8-12.66,7.03,0,13.71,3.87,20.04,11.6,4.92,5.86,7.38,12.3,7.38,19.34,0,6.1-2.05,11.25-6.15,15.47-4.1,4.22-9.67,6.33-16.7,6.33-9.14,0-16.76-2.58-22.85-7.74-6.1-5.15-9.14-11.13-9.14-17.93,0-5.15,1.87-9.96,5.63-14.41ZM310.07,496.27c2.34-2.46,3.52-5.33,3.52-8.61s-1.18-6.15-3.52-8.61c-2.35-2.46-5.16-3.69-8.44-3.69s-6.15,1.23-8.61,3.69-3.69,5.33-3.69,8.61,1.23,6.15,3.69,8.61,5.33,3.69,8.61,3.69,6.09-1.23,8.44-3.69ZM365.98,274.95c.93-3.04,2.99-5.62,6.15-7.73,3.16-2.11,6.38-3.16,9.67-3.16,1.41,0,2.46.12,3.16.35,5.39.94,9.67,3.87,12.83,8.79,3.17,4.92,4.75,10.32,4.75,16.17,0,7.03-2.11,12.66-6.33,16.88-2.11,2.11-4.69,3.16-7.73,3.16-5.62,0-11.02-2.93-16.17-8.79-5.16-5.86-7.73-12.07-7.73-18.63,0-2.81.47-5.15,1.41-7.03ZM395.51,282.33c0-2.11-2.7-3.16-8.09-3.16-2.11,0-3.99.88-5.62,2.64-1.64,1.76-2.46,3.81-2.46,6.15,0,3.05,1.41,4.57,4.22,4.57,1.17,0,2.46-.35,3.87-1.05,5.39-2.81,8.09-5.86,8.09-9.14ZM425.04,300.27c8.67-8.67,17.58-13.01,26.72-13.01,6.09,0,9.14,2.46,9.14,7.38,0,2.11-1.53,4.28-4.57,6.5-3.05,2.23-6.92,3.93-11.6,5.1-4.69,1.18-8.61,3.05-11.78,5.63-3.16,2.58-4.75,5.27-4.75,8.09s1.58,5.57,4.75,8.26c3.16,2.7,7.09,4.63,11.78,5.8,4.45,1.18,8.26,2.93,11.43,5.27,3.16,2.35,4.75,4.57,4.75,6.68,0,2.58-2.23,3.87-6.68,3.87-5.62,0-12.31-1.76-20.04-5.27-7.73-3.52-13.01-7.38-15.82-11.6-3.99-5.39-5.98-9.96-5.98-13.71,0-4.45,4.22-10.78,12.66-18.99Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Densidad Máxima</h2>
+                <div class="card-value">60 <span style="font-size: 0.4em;">Kg/m³</span></div>
+                <p class="card-desc">Optimización en sistemas RAS frente al estándar de 40-50 Kg/m³.</p>
+                
+                <div class="revealer">
+                    <p style="font-weight: 600; font-size: 0.8rem;">CURVA DE OPTIMIZACIÓN</p>
+                    <svg class="svg-anim" viewBox="0 0 100 40">
+                        <path class="line-path" d="M10,35 Q30,30 50,20 T90,5" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                        <circle class="line-point" cx="10" cy="35" r="2.5" fill="white" />
+                        <circle class="line-point" cx="50" cy="20" r="2.5" fill="white" />
+                        <circle class="line-point" cx="90" cy="5" r="2.5" fill="white" />
+                    </svg>
+                    <p style="font-size: 0.75rem; margin-top: 10px;">Carga óptima de Nitrógeno controlada</p>
+                </div>
+            </article>
+
+            <!-- TARJETA 3: BIOLOGÍA (Histograma de Frecuencias) -->
+            <article class="card">
+                <div class="card-icon-container">
+                    <svg viewBox="0 0 595.28 841.89">
+                        <path d="M274.61,285.58c3.04-5.39,8.09-8.09,15.12-8.09,3.75,0,6.97,1,9.67,2.99,2.69,1.99,4.04,4.75,4.04,8.26,0,7.5,20.39,16.17,61.18,26.02,24.38,5.86,40.66,10.72,48.87,14.59,8.2,3.87,12.3,8.85,12.3,14.94,0,9.84-5.39,14.77-16.17,14.77-4.69,0-8.61.7-11.78,2.11-3.16,1.41-4.75,3.16-4.75,5.27,0,4.46,5.5,13.71,16.52,27.77,10.31,13.13,15.47,24.14,15.47,33.05s-4.92,16.17-14.77,21.8c-10.32,5.16-22.15,7.73-35.51,7.73-14.54,0-27.37-2.75-38.5-8.26-11.13-5.5-16.7-12.48-16.7-20.92s6.79-22.03,20.39-41.49c11.96-18.51,17.93-28.94,17.93-31.29,0-.93-9.26-3.04-27.78-6.33l-26.72-5.98v77.7c0,37.74.88,60.12,2.64,67.15,1.76,7.03,7.09,10.55,16,10.55,9.84,0,20.92,5.39,33.22,16.17,12.3,10.78,18.46,20.04,18.46,27.77,0,1.41-.35,2.81-1.05,4.22-3.52,6.56-27.42,9.85-71.72,9.85-22.97,0-43.77-1.12-62.4-3.34-18.63-2.23-28.65-5.22-30.06-8.97-.47-1.88-.7-3.29-.7-4.22,0-7.97,5.21-16.64,15.64-26.02,10.43-9.37,21.27-15,32.52-16.88,8.9-1.17,14.36-5.15,16.35-11.95,1.99-6.8,3.57-26.25,4.75-58.36.23-6.09.35-14.29.35-24.61,0-25.78-2.35-43.42-7.03-52.91-4.69-9.49-13.13-14.24-25.31-14.24-9.61,0-14.41,2.23-14.41,6.68,0,4.69,5.15,13.36,15.47,26.02,10.78,13.6,16.17,25.55,16.17,35.86,0,9.38-4.57,16.65-13.71,21.8-9.14,5.16-22.27,7.73-39.38,7.73-34.46,0-51.68-8.67-51.68-26.02,0-11.25,6.56-26.25,19.69-45l21.45-31.29-21.45-2.46c-7.5-.93-12.89-2.81-16.17-5.62-3.29-2.81-4.92-7.15-4.92-13.01,0-7.03,3.04-11.37,9.14-13.01,6.09-1.64,21.8-2.46,47.11-2.46,15.7,0,29.71-.82,42.01-2.46,12.3-1.64,19.04-3.52,20.22-5.62ZM246.13,407.93c0-2.34-3.52-4.27-10.55-5.8-7.03-1.52-15.82-2.29-26.37-2.29s-18.99.76-26.02,2.29c-7.03,1.53-10.55,3.46-10.55,5.8,0,2.11,3.57,4.04,10.72,5.8,7.15,1.76,15.76,2.64,25.84,2.64s18.75-.88,26.02-2.64c7.26-1.76,10.9-3.69,10.9-5.8ZM229.61,367.85c-7.03-13.59-13.25-20.39-18.63-20.39-4.69,0-10.43,5.16-17.23,15.47l-13.01,20.74h28.48c9.37,0,15.82-.35,19.34-1.05,3.52-.7,5.27-2.23,5.27-4.57,0-1.64-1.41-5.04-4.22-10.2ZM368.83,329.53c-10.32-3.28-25.9-6.44-46.76-9.49-20.87-3.04-40.78-5.04-59.77-5.98l-69.26-3.16,61.17,10.55c32.35,6.56,67.73,11.72,106.18,15.47l45,4.92-36.56-12.31ZM317.86,520.09c3.28-.47,4.92-.94,4.92-1.41,0-1.17-10.55-1.76-31.64-1.76-19.46,0-29.18.59-29.18,1.76,0,.23,2.34.7,7.03,1.41,9.84.93,18.28,1.41,25.31,1.41s15.12-.47,23.56-1.41ZM292.54,458.91c.93-15.94,1.41-29.88,1.41-41.84,0-12.66-.47-26.02-1.41-40.08-.47-5.63-.82-8.44-1.05-8.44-.94,0-1.41,17.23-1.41,51.68s.35,49.22,1.05,49.22c.23,0,.7-3.52,1.41-10.55ZM407.86,426.21v-.7l.35-.7c0-5.63-13.13-8.44-39.38-8.44-14.3,0-24.03.35-29.18,1.05-5.16.7-7.73,2.11-7.73,4.22,0,1.64,1.41,4.22,4.22,7.73,6.09,6.8,17.81,10.2,35.16,10.2,8.9,0,16.88-1.17,23.91-3.52,7.03-2.34,11.25-5.62,12.66-9.84ZM391.69,390c-8.91-13.12-16.17-19.69-21.8-19.69-5.16,0-10.43,5.75-15.82,17.23-3.52,7.73-5.27,12.54-5.27,14.41,0,2.58,1.7,4.22,5.1,4.92,3.39.7,10.02,1.05,19.86,1.05s16.46-.29,19.87-.88c3.39-.58,5.1-1.81,5.1-3.69s-2.35-6.33-7.03-13.36Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Rango de Engorde</h2>
+                <div class="card-value">14-18 <span style="font-size: 0.4em;">°C</span></div>
+                <p class="card-desc">Temperatura crítica para asegurar el apetito y bienestar metabólico.</p>
+                
+                <div class="revealer">
+                    <p style="font-weight: 600; font-size: 0.8rem; margin-bottom: 5px;">DISTRIBUCIÓN TÉRMICA ÓPTIMA</p>
+                    <svg class="svg-anim" viewBox="0 0 100 50">
+                        <rect class="bar bar-1" x="10" y="35" width="16" height="15" fill="var(--accent)" opacity="0.3" />
+                        <rect class="bar bar-2" x="26" y="20" width="16" height="30" fill="var(--accent)" opacity="0.6" />
+                        <rect class="bar bar-3" x="42" y="5" width="16" height="45" fill="var(--white)" />
+                        <rect class="bar bar-4" x="58" y="15" width="16" height="35" fill="var(--accent)" opacity="0.6" />
+                        <rect class="bar bar-5" x="74" y="30" width="16" height="20" fill="var(--accent)" opacity="0.3" />
+                        <!-- Baseline -->
+                        <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
+                    </svg>
+                    <p style="font-size: 0.7rem; opacity: 0.8; margin-top: 10px;">Mayor tasa metabólica a los 16°C</p>
+                </div>
+            </article>
+
+            <!-- TARJETA 4: MERCADO (Gráfico Circular) -->
+            <article class="card">
+                <div class="card-icon-container">
+                    <svg viewBox="0 0 595.28 841.89">
+                        <path d="M324.18,290.23c3.52-3.98,11.48-5.98,23.91-5.98,19.45,0,36.56,3.87,51.33,11.6,12.66,6.8,22.73,17.17,30.24,31.11,7.5,13.95,11.25,28.77,11.25,44.48,0,13.83-2.93,26.49-8.79,37.97-5.16,10.55-27.31,35.92-66.45,76.12-39.15,40.2-61.18,60.3-66.1,60.3-6.1,0-28.3-17.81-66.62-53.44s-60.53-59.18-66.62-70.67c-7.5-14.29-11.25-29.18-11.25-44.65s4.04-30.64,12.13-44.12c8.09-13.48,19.51-23.96,34.28-31.47,11.72-5.39,32.22-8.09,61.53-8.09h6.33c1.41,0,3.63.06,6.68.18,3.04.12,5.39.18,7.03.18,24.61,0,38.32-1.17,41.13-3.52ZM315.04,313.09c-6.8,5.16-12.43,7.73-16.88,7.73-3.75,0-9.03-2.11-15.82-6.33-7.27-4.69-17.11-7.03-29.53-7.03s-25.31,2.46-37.97,7.38c-12.66,4.92-22.03,11.37-28.12,19.34-3.99,5.39-7.56,12.83-10.72,22.33s-4.75,18.11-4.75,25.84c0,12.43,3.46,23.5,10.37,33.22,6.91,9.73,23.38,26.54,49.4,50.45,15.94,15,30.53,28.01,43.77,39.03,13.24,11.02,20.92,16.52,23.03,16.52,5.39,0,26.95-18.86,64.69-56.6,22.5-22.73,37.67-39.9,45.53-51.51,7.85-11.6,12.6-23.61,14.24-36.04.7-5.62,1.05-10.66,1.05-15.12,0-7.73-1.35-14.35-4.04-19.86-2.7-5.5-7.44-12.01-14.24-19.51-13.36-14.77-30.47-22.15-51.33-22.15-15.24,0-28.13,4.1-38.67,12.31Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Valor Económico</h2>
+                <div class="card-value">11.4 <span style="font-size: 0.4em;">B USD</span></div>
+                <p class="card-desc">Mercado global 2024-2025 con precio medio de 5.20 €/kg en Europa.</p>
+                
+                <div class="revealer">
+                    <p style="font-weight: 600; font-size: 0.8rem; margin-bottom: 5px;">PARTICIPACIÓN EUROPEA</p>
+                    <svg class="svg-anim" viewBox="0 0 36 36" style="max-width: 80px; transform: rotate(-90deg);">
+                        <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" />
+                        <path class="circle-progress" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+                        <text x="18" y="-15.5" font-size="7" text-anchor="middle" fill="white" font-weight="700" transform="rotate(90)">17.9%</text>
+                    </svg>
+                    <p style="font-size: 0.75rem; margin-top: 5px;">Porcentaje del valor total acuícola</p>
+                </div>
+            </article>
+
+        </main>
+
+        <footer>
+            <div class="sources">
+                <strong>Fuente:</strong> FAO (2024). Perspectivas de la Acuicultura Mundial.
+            </div>
+            <div class="credits">
+                Diseñado por: <strong>Jheremy danny Atarama Anampa</strong>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Lógica de carga de datos dinámicos (fetch preparado)
+        /*
+        async function updateStats() {
+            try {
+                // const res = await fetch('data/acuicultura_stats.json');
+                // const data = await res.json();
+                console.log("Inyectando datos académicos en la UI...");
+            } catch (e) {
+                console.error("Fallo al conectar con el servidor de datos.");
+            }
+        }
+        window.addEventListener('DOMContentLoaded', updateStats);
+        */
+
+        // Micro-interacciones de seguimiento
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const title = card.querySelector('.card-title').textContent;
+                console.log(`Explorando parámetros de: ${title}`);
+            });
+        });
+    </script>
+</body>
+</html>
